@@ -1,4 +1,4 @@
-package ProgIITGF.Pessoa;
+package progIITGF.pessoa;
 
 import java.util.List;
 
