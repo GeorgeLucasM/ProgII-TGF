@@ -1,4 +1,6 @@
-package ProgIITGF.Pessoa;
+package progIITGF.pessoa;
+
+import progIITGF.imovel.Imovel;
 
 import java.util.List;
 

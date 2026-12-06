@@ -1,4 +1,4 @@
-package ProgIITGF;
+package progIITGF.imovel;
 
 public enum CategoriaImovel {
     CASA,
