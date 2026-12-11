@@ -1,4 +1,4 @@
-package ProgIITGF.Pessoa;
+package progIITGF.pessoa;
 
 public class Endereco {
     private String logradouro;
