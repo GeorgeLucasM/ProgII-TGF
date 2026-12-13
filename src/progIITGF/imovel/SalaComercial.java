@@ -45,6 +45,16 @@ public class SalaComercial extends Imovel {
 
     @Override
     public String exibirDetalhes() {
-        return "";
+        return "SalaComercial{" +
+                "qtdBanheiro=" + qtdBanheiro +
+                ", qtdcomodo=" + qtdcomodo +
+                ", categoria=" + categoria +
+                ", id=" + id +
+                ", dataConstrucao=" + dataConstrucao +
+                ", valorSugerido=" + valorSugerido +
+                ", area=" + area +
+                ", dataAnuncio=" + dataAnuncio +
+                ", status=" + status +
+                '}';
     }
 }

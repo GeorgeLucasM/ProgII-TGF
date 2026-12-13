@@ -58,11 +58,6 @@ public class ImovelCasa extends Imovel{
     }
 
     @Override
-    public String exibirDetalhes() {
-        return "";
-    }
-
-    @Override
     public void atualizarStatus(CondicaoImovel s) {
         super.atualizarStatus(s);
     }
@@ -70,5 +65,26 @@ public class ImovelCasa extends Imovel{
     @Override
     public Boolean estaDisponivel() {
         return true;
+    }
+
+    @Override
+    public String exibirDetalhes() {
+        return "ImovelCasa{" +
+                "qtdQuartos=" + qtdQuartos +
+                ", qtdSuites=" + qtdSuites +
+                ", qtdSalasJantar=" + qtdSalasJantar +
+                ", qtdSalaEstar=" + qtdSalaEstar +
+                ", qtdVagaGaragem=" + qtdVagaGaragem +
+                ", possuiArmarioEmbutido=" + possuiArmarioEmbutido +
+                ", descricao='" + descricao + '\'' +
+                ", area=" + area +
+                ", categoria=" + categoria +
+                ", id=" + id +
+                ", dataConstrucao=" + dataConstrucao +
+                ", area=" + area +
+                ", valorSugerido=" + valorSugerido +
+                ", dataAnuncio=" + dataAnuncio +
+                ", status=" + status +
+                '}';
     }
 }
