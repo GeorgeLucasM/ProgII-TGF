@@ -58,6 +58,6 @@ public class ImovelApartamento extends ImovelCasa{
                 " status: " + status + "\n" +
                 " andar: " + this.andar + "\n" +
                 " Valor do condominio: R$" + this.valorCondominio +  "\n" +
-                " Possui portaria: " + this.possuiPortaria24h +'}';
+                " Possui portaria: " + this.possuiPortaria24h +"}";
     };
 }
