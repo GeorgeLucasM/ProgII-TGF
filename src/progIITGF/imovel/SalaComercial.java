@@ -1,0 +1,50 @@
+package progIITGF.imovel;
+
+import java.time.LocalDate;
+
+public class SalaComercial extends Imovel {
+    private int qtdBanheiro;
+    private int qtdcomodo;
+
+    public SalaComercial(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, int qtdBanheiro, int qtdcomodo) {
+        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status);
+        this.qtdBanheiro = qtdBanheiro;
+        this.qtdcomodo = qtdcomodo;
+    }
+
+    public int getQtdBanheiro() {
+        return qtdBanheiro;
+    }
+
+    public int getQtdcomodo() {
+        return qtdcomodo;
+    }
+
+    public void setQtdBanheiro(int qtdBanheiro) {
+        this.qtdBanheiro = qtdBanheiro;
+    }
+
+    public void setQtdcomodo(int qtdcomodo) {
+        this.qtdcomodo = qtdcomodo;
+    }
+
+    @Override
+    public Boolean estaDisponivel() {
+        return true;
+    }
+
+    @Override
+    public void atualizarStatus(CondicaoImovel s) {
+        super.atualizarStatus(s);
+    }
+
+    @Override
+    public void getEndereco() {
+
+    }
+
+    @Override
+    public String exibirDetalhes() {
+        return "";
+    }
+}

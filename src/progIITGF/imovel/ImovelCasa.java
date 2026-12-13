@@ -2,7 +2,7 @@ package progIITGF.imovel;
 
 import java.time.LocalDate;
 
-public abstract class ImovelCasa extends Imovel{
+public class ImovelCasa extends Imovel{
     protected int qtdQuartos;
     protected int qtdSuites;
     protected int qtdSalasJantar;
@@ -52,9 +52,23 @@ public abstract class ImovelCasa extends Imovel{
         return descricao;
     }
 
+    @Override
+    public void getEndereco() {
 
+    }
 
+    @Override
+    public String exibirDetalhes() {
+        return "";
+    }
 
+    @Override
+    public void atualizarStatus(CondicaoImovel s) {
+        super.atualizarStatus(s);
+    }
 
-
+    @Override
+    public Boolean estaDisponivel() {
+        return true;
+    }
 }
