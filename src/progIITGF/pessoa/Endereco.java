@@ -19,7 +19,15 @@ public class Endereco {
         this.cep = cep;
     }
 
-    public String getEnderecoCompleto(){
-        return "";
+    public String getEnderecoCompleto() {
+        return "Endereco{" +
+                "logradouro='" + logradouro + '\'' +
+                ", numero='" + numero + '\'' +
+                ", complemento='" + complemento + '\'' +
+                ", bairro='" + bairro + '\'' +
+                ", cidade='" + cidade + '\'' +
+                ", estado='" + estado + '\'' +
+                ", cep='" + cep + '\'' +
+                '}';
     }
 }
