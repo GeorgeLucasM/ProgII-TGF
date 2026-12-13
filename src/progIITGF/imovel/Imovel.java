@@ -18,5 +18,5 @@ public abstract class Imovel {
 
     public abstract void getEndereco();
 
-    //public abstract String exibirDetalhes();
+    public abstract String exibirDetalhes();
 }
