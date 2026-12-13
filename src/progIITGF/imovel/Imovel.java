@@ -12,6 +12,16 @@ public abstract class Imovel {
     //protected TipoTransacao finalidade;
     protected CondicaoImovel status;
 
+    public Imovel(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status) {
+        this.categoria = categoria;
+        this.id = id;
+        this.dataConstrucao = dataConstrucao;
+        this.area = area;
+        this.valorSugerido = valorSugerido;
+        this.dataAnuncio = dataAnuncio;
+        this.status = status;
+    }
+
     public abstract Boolean estaDisponivel();
 
     public void atualizarStatus(CondicaoImovel s){}
