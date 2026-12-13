@@ -1,0 +1,60 @@
+package progIITGF.imovel;
+
+import java.time.LocalDate;
+
+public abstract class ImovelCasa extends Imovel{
+    protected int qtdQuartos;
+    protected int qtdSuites;
+    protected int qtdSalasJantar;
+    protected int qtdSalaEstar;
+    protected int qtdVagaGaragem;
+    protected Boolean possuiArmarioEmbutido;
+    protected String descricao;
+    protected Double area;
+
+    public ImovelCasa(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, int qtdQuartos, int qtdSuites, int qtdSalasJantar, int qtdSalaEstar, int qtdVagaGaragem, Boolean possuiArmarioEmbutido, String descricao, Double area1) {
+        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status);
+        this.qtdQuartos = qtdQuartos;
+        this.qtdSuites = qtdSuites;
+        this.qtdSalasJantar = qtdSalasJantar;
+        this.qtdSalaEstar = qtdSalaEstar;
+        this.qtdVagaGaragem = qtdVagaGaragem;
+        this.possuiArmarioEmbutido = possuiArmarioEmbutido;
+        this.descricao = descricao;
+        this.area = area1;
+    }
+
+    public int getQtdQuartos() {
+        return qtdQuartos;
+    }
+
+    public int getQtdSuites() {
+        return qtdSuites;
+    }
+
+    public int getQtdSalasJantar() {
+        return qtdSalasJantar;
+    }
+
+    public int getQtdSalaEstar() {
+        return qtdSalaEstar;
+    }
+
+    public int getQtdVagaGaragem() {
+        return qtdVagaGaragem;
+    }
+
+    public Boolean getPossuiArmarioEmbutido() {
+        return possuiArmarioEmbutido;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+
+
+
+
+
+}
