@@ -32,4 +32,9 @@ public class ClienteUsuario extends Cliente{
     public List<Indicacao> getIndicacoes() {
         return indicacoes;
     }
+
+    @Override
+    public String toString() {
+        return "ClienteUsuario" + "fiadores:" + fiadores + ", indicacoes: " + indicacoes;
+    }
 }
