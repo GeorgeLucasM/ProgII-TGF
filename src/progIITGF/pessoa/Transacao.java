@@ -52,6 +52,15 @@ public class Transacao {
             IO.println("O valor nao pode ser menor que 0" + e);
         }
     }
+    public double calcularValorImobiliaria(double p) {
+        this.valorImobiliaria = this.valorReal * (p / 100.0);
+        return this.valorImobiliaria;
+    }
+
+    public double calcularComissao(double p) {
+        this.comissaoFuncionario = this.valorReal * (p / 100.0);
+        return this.comissaoFuncionario;
+    }
     public void finalizarTransacao() {
         if (finalizada) {
             throw new IllegalStateException("Essa transação já foi finalizada.");
