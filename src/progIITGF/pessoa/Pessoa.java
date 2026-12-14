@@ -13,8 +13,8 @@ public abstract class Pessoa {
         this.cpf = cpf;
         this.nome = nome;
         this.telefones = new ArrayList<>();
-        if (this.telefones != null) {
-            for (String t : this.telefones) {
+        if (telefones != null) {
+            for (String t : telefones) {
                 if (t != null && !t.trim().isEmpty()) {
                     this.telefones.add(t.trim());
                 }
@@ -35,10 +35,9 @@ public abstract class Pessoa {
     }
 
     public String dadosPessoa(){
-        return "Pessoa{" +
-                "cpf='" + cpf + '\'' +
-                ", nome='" + nome + '\'' +
-                ", telefone=" + telefones +
-                '}';
+        return "Pessoa "+
+                "cpf '" + cpf + '\'' +
+                ", nome'" + nome + '\'' +
+                ", telefone" + telefones ;
     }
 }
