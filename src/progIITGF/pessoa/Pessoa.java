@@ -13,6 +13,18 @@ public abstract class Pessoa {
         this.telefone = telefone;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public List<String> getTelefone() {
+        return telefone;
+    }
+
     public String dadosPessoa(){
         return "Pessoa{" +
                 "cpf='" + cpf + '\'' +
