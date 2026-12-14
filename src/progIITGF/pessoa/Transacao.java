@@ -42,7 +42,7 @@ public class Transacao {
                 throw new IllegalArgumentException();
             }
         }catch (IllegalArgumentException e){
-            IO.println("Imovel , cliente e usuarios sem valor" +e);
+            IO.println("Imovel, cliente e usuarios sem valor" +e);
         }
         try {
             if (valorReal <= 0) {
