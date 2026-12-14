@@ -2,6 +2,7 @@ package progIITGF.imovel;
 
 import java.time.LocalDate;
 import java.util.List;
+import progIITGF.pessoa.TipoTransacao;
 
 public class ImovelApartamento extends ImovelCasa{
     private Integer andar;
@@ -14,7 +15,12 @@ public class ImovelApartamento extends ImovelCasa{
         this.valorCondominio = valorCondominio;
         this.possuiPortaria24h = possuiPortaria24h;
     }
-
+    public double calcularCustoMensal() {
+        if (finalidade == TipoTransacao.LOCACAO) {
+            return valorSugerido + valorCondominio;
+        }
+        return valorCondominio;
+    }
     public Integer getAndar() {
         return andar;
     }

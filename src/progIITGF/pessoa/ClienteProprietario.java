@@ -5,10 +5,10 @@ import progIITGF.imovel.Imovel;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClientePropietario extends Cliente {
+public class ClienteProprietario extends Cliente {
     public List<Imovel> imoveis;
 
-    public ClientePropietario(String email, String sexo, String estadoCivil, String profissao, String cpf, String nome, List<String> telefone, List<Imovel> imoveis) {
+    public ClienteProprietario(String email, String sexo, String estadoCivil, String profissao, String cpf, String nome, List<String> telefone, List<Imovel> imoveis) {
         super(email, sexo, estadoCivil, profissao, cpf, nome, telefone);
         this.imoveis = new ArrayList<>();
     }
@@ -17,7 +17,7 @@ public class ClientePropietario extends Cliente {
             imoveis.adicionarProprietario(this);
         }
     }
-    void adicionarImovelInterno(Imovel imovel) {
+    public void adicionarImovelInterno(Imovel imovel) {
         if (!imoveis.contains(imovel)) {
             imoveis.add(imovel);
         }
