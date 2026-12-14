@@ -12,9 +12,9 @@ public class Funcionario extends Pessoa {
     private double salarioBase;
     private double percentualComissao;
     private String usuario;
-    private String senhaHash;
+    private int senhaHash;
 
-    public Funcionario(String cpf, String nome, List<String> telefone, String telefoneResidencial, String telefoneContato, String telefoneCelular, LocalDate dataIngresso, String cargo, double salarioBase, double percentualComissao, String usuario, String senhaHash) {
+    public Funcionario(String cpf, String nome, List<String> telefone, String telefoneResidencial, String telefoneContato, String telefoneCelular, LocalDate dataIngresso, String cargo, double salarioBase, double percentualComissao, String usuario, String senha) {
         super(cpf, nome, telefone);
         this.telefoneResidencial = telefoneResidencial;
         this.telefoneContato = telefoneContato;
@@ -24,14 +24,18 @@ public class Funcionario extends Pessoa {
         this.salarioBase = salarioBase;
         this.percentualComissao = percentualComissao;
         this.usuario = usuario;
-        this.senhaHash = senhaHash;
+        this.senhaHash = gerarHashSenha(senha);
     }
 
     public Boolean autenticar(String u, String s){
         if (u == null || s == null) {
             return false;
         }
-        /////// 
+        return usuario.equals(u.trim()) && senhaHash == gerarHashSenha(s);
+    }
+
+    private int gerarHashSenha(String senha) {
+        return senha.hashCode();
     }
 
     public String getTelefoneResidencial() {
@@ -98,11 +102,11 @@ public class Funcionario extends Pessoa {
         this.usuario = usuario;
     }
 
-    public String getSenhaHash() {
+    public int getSenhaHash() {
         return senhaHash;
     }
 
-    public void setSenhaHash(String senhaHash) {
+    public void setSenhaHash(int senhaHash) {
         this.senhaHash = senhaHash;
     }
 }
