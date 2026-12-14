@@ -1,14 +1,15 @@
 package progIITGF.imovel;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class ImovelApartamento extends ImovelCasa{
     private Integer andar;
     private Double valorCondominio;
     private Boolean possuiPortaria24h;
 
-    public ImovelApartamento(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, int qtdQuartos, int qtdSuites, int qtdSalasJantar, int qtdSalaEstar, int qtdVagaGaragem, Boolean possuiArmarioEmbutido, String descricao, Double area1, Integer andar, Double valorCondominio, Boolean possuiPortaria24h) {
-        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, qtdQuartos, qtdSuites, qtdSalasJantar, qtdSalaEstar, qtdVagaGaragem, possuiArmarioEmbutido, descricao, area1);
+    public ImovelApartamento(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, int qtdQuartos, int qtdSuites, int qtdSalasJantar, int qtdSalaEstar, int qtdVagaGaragem, Boolean possuiArmarioEmbutido, String descricao, Double area1, Integer andar, Double valorCondominio, Boolean possuiPortaria24h) {
+        super(CategoriaImovel.APARTAMENTO, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, proprietariosIniciais, qtdQuartos, qtdSuites, qtdSalasJantar, qtdSalaEstar, qtdVagaGaragem, possuiArmarioEmbutido, descricao, area1);
         this.andar = andar;
         this.valorCondominio = valorCondominio;
         this.possuiPortaria24h = possuiPortaria24h;

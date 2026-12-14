@@ -1,6 +1,7 @@
 package progIITGF.imovel;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class ImovelCasa extends Imovel{
     protected int qtdQuartos;
@@ -12,8 +13,8 @@ public class ImovelCasa extends Imovel{
     protected String descricao;
     protected Double area;
 
-    public ImovelCasa(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, int qtdQuartos, int qtdSuites, int qtdSalasJantar, int qtdSalaEstar, int qtdVagaGaragem, Boolean possuiArmarioEmbutido, String descricao, Double area1) {
-        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status);
+    public ImovelCasa(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, int qtdQuartos, int qtdSuites, int qtdSalasJantar, int qtdSalaEstar, int qtdVagaGaragem, Boolean possuiArmarioEmbutido, String descricao, Double area1) {
+        super(CategoriaImovel.CASA, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, proprietariosIniciais);
         this.qtdQuartos = qtdQuartos;
         this.qtdSuites = qtdSuites;
         this.qtdSalasJantar = qtdSalasJantar;
@@ -23,6 +24,7 @@ public class ImovelCasa extends Imovel{
         this.descricao = descricao;
         this.area = area1;
     }
+
 
     public int getQtdQuartos() {
         return qtdQuartos;

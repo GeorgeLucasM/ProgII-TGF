@@ -1,13 +1,14 @@
 package progIITGF.imovel;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class SalaComercial extends Imovel {
     private int qtdBanheiro;
     private int qtdcomodo;
 
-    public SalaComercial(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, int qtdBanheiro, int qtdcomodo) {
-        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status);
+    public SalaComercial(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, int qtdBanheiro, int qtdcomodo) {
+        super(CategoriaImovel.SALACOMERCIAL, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, proprietariosIniciais);
         this.qtdBanheiro = qtdBanheiro;
         this.qtdcomodo = qtdcomodo;
     }
