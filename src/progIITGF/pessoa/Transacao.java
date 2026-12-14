@@ -37,6 +37,20 @@ public class Transacao {
         this.valorImobiliaria = valorImobiliaria;
         this.comissaoFuncionario = comissaoFuncionario;
         this.formaPagamento = formaPagamento;
+        try {
+            if (imovel == null || clienteUsuario == null || funcionario == null) {
+                throw new IllegalArgumentException();
+            }
+        }catch (IllegalArgumentException e){
+            IO.println("Imovel , cliente e usuarios sem valor" +e);
+        }
+        try {
+            if (valorReal <= 0) {
+              throw new IllegalArgumentException();
+            }
+        } catch (IllegalArgumentException e) {
+            IO.println("O valor nao pode ser menor que 0" + e);
+        }
     }
     public void finalizarTransacao() {
         if (finalizada) {
