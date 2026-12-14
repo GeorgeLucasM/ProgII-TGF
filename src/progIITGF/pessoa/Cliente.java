@@ -4,7 +4,7 @@ import java.util.List;
 
 public abstract class Cliente extends Pessoa {
     private String email;
-    private String sexoAnal;
+    private String sexo;
     private String estadoCivil;
     private String profissao;
 
