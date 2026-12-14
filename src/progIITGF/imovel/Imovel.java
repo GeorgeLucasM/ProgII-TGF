@@ -34,6 +34,74 @@ public abstract class Imovel {
         }
     }
 
+    public CategoriaImovel getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaImovel categoria) {
+        this.categoria = categoria;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public LocalDate getDataConstrucao() {
+        return dataConstrucao;
+    }
+
+    public void setDataConstrucao(LocalDate dataConstrucao) {
+        this.dataConstrucao = dataConstrucao;
+    }
+
+    public Double getArea() {
+        return area;
+    }
+
+    public void setArea(Double area) {
+        this.area = area;
+    }
+
+    public Double getValorSugerido() {
+        return valorSugerido;
+    }
+
+    public void setValorSugerido(Double valorSugerido) {
+        this.valorSugerido = valorSugerido;
+    }
+
+    public LocalDate getDataAnuncio() {
+        return dataAnuncio;
+    }
+
+    public void setDataAnuncio(LocalDate dataAnuncio) {
+        this.dataAnuncio = dataAnuncio;
+    }
+
+    public TipoTransacao getFinalidade() {
+        return finalidade;
+    }
+
+    public void setFinalidade(TipoTransacao finalidade) {
+        this.finalidade = finalidade;
+    }
+
+    public CondicaoImovel getStatus() {
+        return status;
+    }
+
+    public void setStatus(CondicaoImovel status) {
+        this.status = status;
+    }
+
+    public void setProprietarios(List<ClienteProprietario> proprietarios) {
+        this.proprietarios = proprietarios;
+    }
+
     public void adicionarProprietario(ClienteProprietario proprietario) {
         if (proprietario != null && !proprietarios.contains(proprietario)) {
             proprietarios.add(proprietario);
