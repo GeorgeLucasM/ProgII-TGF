@@ -1,6 +1,8 @@
 package progIITGF.pessoa;
 
+import progIITGF.imovel.CondicaoImovel;
 import progIITGF.imovel.Imovel;
+import progIITGF.pessoa.ClienteUsuario;
 import progIITGF.pessoa.Cliente;
 import progIITGF.pessoa.FormaDePagamento;
 import progIITGF.pessoa.Funcionario;
@@ -8,6 +10,9 @@ import progIITGF.pessoa.Funcionario;
 import java.time.LocalDate;
 
 public class Transacao {
+    private static int contadorContrato = 0;
+    private Boolean finalizada;
+    private ClienteUsuario clienteUsuario;
     private int numeroContrato;
     private TipoTransacao tipo;
     private Imovel imovel;
@@ -19,10 +24,9 @@ public class Transacao {
     private double comissaoFuncionario;
     private FormaDePagamento formaPagamento;
 
-    public Transacao(int numeroContrato, TipoTransacao tipo, Imovel imovel,
-                     Cliente cliente, Funcionario funcionario, LocalDate data,
-                     double valorReal, double valorImobiliaria,
-                     double comissaoFuncionario, FormaDePagamento formaPagamento) {
+    public Transacao(Boolean finalizada, ClienteUsuario clienteUsuario, int numeroContrato, TipoTransacao tipo, Imovel imovel, Cliente cliente, Funcionario funcionario, LocalDate data, double valorReal, double valorImobiliaria, double comissaoFuncionario, FormaDePagamento formaPagamento) {
+        this.finalizada = finalizada;
+        this.clienteUsuario = clienteUsuario;
         this.numeroContrato = numeroContrato;
         this.tipo = tipo;
         this.imovel = imovel;
@@ -33,6 +37,25 @@ public class Transacao {
         this.valorImobiliaria = valorImobiliaria;
         this.comissaoFuncionario = comissaoFuncionario;
         this.formaPagamento = formaPagamento;
+    }
+    public void finalizarTransacao() {
+        if (finalizada) {
+            throw new IllegalStateException("Essa transação já foi finalizada.");
+        }else if (!imovel.estaDisponivel()) {
+            throw new IllegalStateException("O imóvel não está disponível.");
+        }else if (tipo == TipoTransacao.LOCACAO && !clienteUsuario.validarIndicacaoEFiador()){
+            throw new IllegalStateException("Para locação, o cliente precisa de pelo menos 1 fiador e 2 indicações.");
+        }else{
+            if (tipo == TipoTransacao.VENDA) {
+                imovel.atualizarStatus(CondicaoImovel.VENDIDO);
+            } else {
+                imovel.atualizarStatus(CondicaoImovel.LOCADO);
+            }
+        }
+
+        contadorContrato++;
+        this.numeroContrato= contadorContrato;
+        this.finalizada = true;
     }
 
     public int getNumeroContrato() {
