@@ -41,7 +41,8 @@ public class ImovelApartamento extends ImovelCasa{
 
     @Override
     public String exibirDetalhes() {
-        return "ImovelCasa{" +
+        String portaria = possuiPortaria24h ? "Sim" : "Não";
+        return "ImovelApartamento " +
                 "qtdQuartos: " + qtdQuartos + "\n" +
                 ", qtdSuites: " + qtdSuites + "\n" +
                 ", qtdSalasJantar: " + qtdSalasJantar + "\n" +

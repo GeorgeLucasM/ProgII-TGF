@@ -1,6 +1,7 @@
 package progIITGF.imovel;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Terreno extends Imovel {
     private Double largura;
@@ -8,11 +9,11 @@ public class Terreno extends Imovel {
     private Boolean possuiAclive = true;
     private Boolean possuiDeclive = true;
 
-    public Terreno(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, Double largura, Double comprimento, Boolean possuiAclive, Boolean possuiDeclive) {
-        super(categoria, id, dataConstrucao, area, valorSugerido, dataAnuncio, status);
+    public Terreno(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, Double largura, Boolean possuiAclive, Double comprimento, Boolean possuiDeclive) {
+        super(CategoriaImovel.TERRENO, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, proprietariosIniciais);
         this.largura = largura;
-        this.comprimento = comprimento;
         this.possuiAclive = possuiAclive;
+        this.comprimento = comprimento;
         this.possuiDeclive = possuiDeclive;
     }
 
