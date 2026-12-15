@@ -6,15 +6,13 @@ import java.util.List;
 public class Terreno extends Imovel {
     private Double largura;
     private Double comprimento;
-    private Boolean possuiAclive = true;
-    private Boolean possuiDeclive = true;
+    private boolean possuiAcliveDeclive;
 
-    public Terreno(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, Double largura, Boolean possuiAclive, Double comprimento, Boolean possuiDeclive) {
+    public Terreno(CategoriaImovel categoria, int id, LocalDate dataConstrucao, Double area, Double valorSugerido, LocalDate dataAnuncio, CondicaoImovel status, List proprietariosIniciais, Double largura, Boolean possuiAcliveDeclive, Double comprimento) {
         super(CategoriaImovel.TERRENO, id, dataConstrucao, area, valorSugerido, dataAnuncio, status, proprietariosIniciais);
         this.largura = largura;
-        this.possuiAclive = possuiAclive;
+        this.possuiAcliveDeclive = possuiAcliveDeclive;
         this.comprimento = comprimento;
-        this.possuiDeclive = possuiDeclive;
     }
 
     public Double getLargura() {
@@ -25,28 +23,12 @@ public class Terreno extends Imovel {
         return comprimento;
     }
 
-    public Boolean getPossuiAclive() {
-        return possuiAclive;
-    }
-
-    public Boolean getPossuiDeclive() {
-        return possuiDeclive;
-    }
-
-    public void setPossuiDeclive(Boolean possuiDeclive) {
-        this.possuiDeclive = possuiDeclive;
-    }
-
     public void setLargura(Double largura) {
         this.largura = largura;
     }
 
     public void setComprimento(Double comprimento) {
         this.comprimento = comprimento;
-    }
-
-    public void setPossuiAclive(Boolean possuiAclive) {
-        this.possuiAclive = possuiAclive;
     }
 
     @Override
@@ -61,18 +43,17 @@ public class Terreno extends Imovel {
 
     @Override
     public String exibirDetalhes() {
-        return "Terreno{" +
-                "largura=" + largura +
-                ", comprimento=" + comprimento +
-                ", possuiAclive=" + possuiAclive +
-                ", possuiDeclive=" + possuiDeclive +
-                ", categoria=" + categoria +
-                ", id=" + id +
-                ", dataConstrucao=" + dataConstrucao +
-                ", area=" + area +
-                ", valorSugerido=" + valorSugerido +
-                ", status=" + status +
-                ", dataAnuncio=" + dataAnuncio +
-                '}';
+        String aclive = possuiAcliveDeclive ? "Sim" : "Não";
+        return "dimensões do terreno: " +
+                "largura " + largura +
+                ", comprimento " + comprimento +
+                ", possuiAclive " + aclive +
+                ", categoria " + categoria +
+                ", id " + id +
+                ", dataConstrucao " + dataConstrucao +
+                ", area " + area +
+                ", valorSugerido " + valorSugerido +
+                ", status " + status +
+                ", dataAnuncio " + dataAnuncio;
     }
 }
