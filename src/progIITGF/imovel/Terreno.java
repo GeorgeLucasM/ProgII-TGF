@@ -40,17 +40,26 @@ public class Terreno extends Imovel {
 
     @Override
     public String exibirDetalhes() {
-        String aclive = possuiAcliveDeclive ? "Sim" : "Não";
-        return "dimensões do terreno: " +
-                "largura " + largura +
-                ", comprimento " + comprimento +
-                ", possuiAclive " + aclive +
-                ", categoria " + categoria +
-                ", id " + id +
-                ", dataConstrucao " + dataConstrucao +
-                ", area " + area +
-                ", valorSugerido " + valorSugerido +
-                ", status " + status +
-                ", dataAnuncio " + dataAnuncio;
+        String aclive = "Não";
+        if (possuiAcliveDeclive) {
+            aclive = "Sim";
+        }
+        return "===== Terreno =====" + "\n"
+                + "ID: " + id + "\n"
+                + "Categoria: " + categoria + "\n"
+                + "Finalidade: " + finalidade + "\n"
+                + "Status: " + status + "\n"
+                + "Área: " + area + " m²" + "\n"
+                + "Valor sugerido: R$ " + String.format("%.2f", valorSugerido) + "\n"
+                + "Data de construção: " + dataConstrucao + "\n"
+                + "Data de anúncio: " + dataAnuncio + "\n"
+                + "Largura: " + largura + " m" + "\n"
+                + "Comprimento: " + comprimento + " m" + "\n"
+                + "Possui aclive/declive: " + aclive;
+    }
+
+    @Override
+    public String toString() {
+        return exibirDetalhes();
     }
 }

@@ -68,22 +68,30 @@ public class ImovelCasa extends Imovel{
 
     @Override
     public String exibirDetalhes() {
-        return "ImovelCasa{" +
-                "qtdQuartos=" + qtdQuartos +
-                ", qtdSuites=" + qtdSuites +
-                ", qtdSalasJantar=" + qtdSalasJantar +
-                ", qtdSalaEstar=" + qtdSalaEstar +
-                ", qtdVagaGaragem=" + qtdVagaGaragem +
-                ", possuiArmarioEmbutido=" + possuiArmarioEmbutido +
-                ", descricao='" + descricao + '\'' +
-                ", area=" + area +
-                ", categoria=" + categoria +
-                ", id=" + id +
-                ", dataConstrucao=" + dataConstrucao +
-                ", area=" + area +
-                ", valorSugerido=" + valorSugerido +
-                ", dataAnuncio=" + dataAnuncio +
-                ", status=" + status +
-                '}';
+        String armario = "Não";
+        if (Boolean.TRUE.equals(possuiArmarioEmbutido)) {
+            armario = "Sim";
+        }
+        return "===== Casa =====" + "\n"
+                + "ID: " + id + "\n"
+                + "Categoria: " + categoria + "\n"
+                + "Finalidade: " + finalidade + "\n"
+                + "Status: " + status + "\n"
+                + "Área: " + area + " m²" + "\n"
+                + "Valor sugerido: R$ " + String.format("%.2f", valorSugerido) + "\n"
+                + "Data de construção: " + dataConstrucao + "\n"
+                + "Data de anúncio: " + dataAnuncio + "\n"
+                + "Quartos: " + qtdQuartos + "\n"
+                + "Suítes: " + qtdSuites + "\n"
+                + "Salas de estar: " + qtdSalaEstar + "\n"
+                + "Salas de jantar: " + qtdSalasJantar + "\n"
+                + "Vagas na garagem: " + qtdVagaGaragem + "\n"
+                + "Armário embutido: " + armario + "\n"
+                + "Descrição: " + descricao;
+    }
+
+    @Override
+    public String toString() {
+        return exibirDetalhes();
     }
 }

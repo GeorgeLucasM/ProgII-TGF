@@ -47,25 +47,38 @@ public class ImovelApartamento extends ImovelCasa{
 
     @Override
     public String exibirDetalhes() {
-        String portaria = possuiPortaria24h ? "Sim" : "Não";
-        return "ImovelApartamento " +
-                "qtdQuartos: " + qtdQuartos + "\n" +
-                ", qtdSuites: " + qtdSuites + "\n" +
-                ", qtdSalasJantar: " + qtdSalasJantar + "\n" +
-                " qtdSalaEstar: " + qtdSalaEstar + "\n" +
-                " qtdVagaGaragem: " + qtdVagaGaragem + "\n" +
-                " possuiArmarioEmbutido: " + possuiArmarioEmbutido + "\n" +
-                " descricao: '" + descricao + '\n' +
-                " area: " + area + "\n" +
-                " categoria: " + categoria + "\n" +
-                " id: " + id + "\n" +
-                " dataConstrucao: " + dataConstrucao + "\n" +
-                " area: " + area + "\n" +
-                " valorSugerido: " + valorSugerido + "\n" +
-                " dataAnuncio: " + dataAnuncio + "\n" +
-                " status: " + status + "\n" +
-                " andar: " + this.andar + "\n" +
-                " Valor do condominio: R$" + this.valorCondominio +  "\n" +
-                " Possui portaria: " + this.possuiPortaria24h +"}";
-    };
+        String armario = "Não";
+        if (Boolean.TRUE.equals(possuiArmarioEmbutido)) {
+            armario = "Sim";
+        }
+        String portaria = "Não";
+        if (Boolean.TRUE.equals(possuiPortaria24h)) {
+            portaria = "Sim";
+        }
+        return "===== Apartamento =====" + "\n"
+                + "ID: " + id + "\n"
+                + "Categoria: " + categoria + "\n"
+                + "Finalidade: " + finalidade + "\n"
+                + "Status: " + status + "\n"
+                + "Área: " + area + " m²" + "\n"
+                + "Valor sugerido: R$ " + String.format("%.2f", valorSugerido) + "\n"
+                + "Data de construção: " + dataConstrucao + "\n"
+                + "Data de anúncio: " + dataAnuncio + "\n"
+                + "Quartos: " + qtdQuartos + "\n"
+                + "Suítes: " + qtdSuites + "\n"
+                + "Salas de estar: " + qtdSalaEstar + "\n"
+                + "Salas de jantar: " + qtdSalasJantar + "\n"
+                + "Vagas na garagem: " + qtdVagaGaragem + "\n"
+                + "Armário embutido: " + armario + "\n"
+                + "Descrição: " + descricao + "\n"
+                + "Andar: " + andar + "º" + "\n"
+                + "Valor do condomínio: R$ " + String.format("%.2f", valorCondominio) + "\n"
+                + "Portaria 24h: " + portaria + "\n"
+                + "Custo mensal estimado: R$ " + String.format("%.2f", calcularCustoMensal());
+    }
+
+    @Override
+    public String toString() {
+        return exibirDetalhes();
+    }
 }
