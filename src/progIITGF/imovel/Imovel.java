@@ -1,6 +1,7 @@
 package progIITGF.imovel;
 
 import progIITGF.pessoa.ClienteProprietario;
+import progIITGF.pessoa.Endereco;
 import progIITGF.pessoa.TipoTransacao;
 
 import java.time.LocalDate;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Imovel {
+    protected Endereco endereco;
     protected CategoriaImovel categoria;
     protected int id;
     protected LocalDate dataConstrucao;
