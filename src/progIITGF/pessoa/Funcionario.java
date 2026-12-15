@@ -109,4 +109,16 @@ public class Funcionario extends Pessoa {
     public void setSenhaHash(int senhaHash) {
         this.senhaHash = senhaHash;
     }
+
+    public void exibirResumoFuncionario(){
+        System.out.println("Nome do funcionário: "+ this.usuario + "\n" +
+        "Cargo: "+ this.cargo + "\n" +
+        "Salário base: "+ this.salarioBase + "\n" +
+        "Percentual de comissão: "+ this.percentualComissao + "\n" +
+        "Data de Ingresso: "+ this.dataIngresso + "\n" +
+        "Telefone Residencial: " + this.telefoneResidencial + "\n" +
+        "Telefone Celular: "+ this.telefoneCelular+ "\n" +
+        "Telefone de Contato: " + this.telefoneContato + "\n" +
+        "Senha: " + this.senhaHash);
+    }
 }
