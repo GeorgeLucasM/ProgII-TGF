@@ -121,6 +121,10 @@ public class Transacao {
         return formaPagamento;
     }
 
+    public boolean isFinalizada() {
+        return finalizada;
+    }
+
     @Override
     public String toString() {
         return "Número do contrato: " + numeroContrato + "\n"
