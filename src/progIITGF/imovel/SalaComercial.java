@@ -1,5 +1,7 @@
 package progIITGF.imovel;
 
+import progIITGF.pessoa.Endereco;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -30,18 +32,13 @@ public class SalaComercial extends Imovel {
     }
 
     @Override
-    public Boolean estaDisponivel() {
-        return true;
-    }
-
-    @Override
     public void atualizarStatus(CondicaoImovel s) {
         super.atualizarStatus(s);
     }
 
     @Override
-    public void getEndereco() {
-
+    public Endereco getEndereco() {
+        return this.endereco;
     }
 
     @Override

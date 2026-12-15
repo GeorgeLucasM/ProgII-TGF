@@ -115,11 +115,16 @@ public abstract class Imovel {
         return proprietarios;
     }
 
-    public abstract Boolean estaDisponivel();
+    public Boolean estaDisponivel(){
+        return status == CondicaoImovel.DISPONIVEL;
+    };
 
     public void atualizarStatus(CondicaoImovel s){}
 
-    public abstract void getEndereco();
+    public Endereco getEndereco(){
+        return this.endereco;
+    }
+
 
     public abstract String exibirDetalhes();
 }

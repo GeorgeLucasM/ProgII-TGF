@@ -1,5 +1,7 @@
 package progIITGF.imovel;
 
+import progIITGF.pessoa.Endereco;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -55,18 +57,13 @@ public class ImovelCasa extends Imovel{
     }
 
     @Override
-    public void getEndereco() {
-
+    public Endereco getEndereco() {
+        return this.endereco;
     }
 
     @Override
     public void atualizarStatus(CondicaoImovel s) {
         super.atualizarStatus(s);
-    }
-
-    @Override
-    public Boolean estaDisponivel() {
-        return true;
     }
 
     @Override

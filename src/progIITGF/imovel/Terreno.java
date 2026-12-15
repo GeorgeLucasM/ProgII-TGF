@@ -1,5 +1,7 @@
 package progIITGF.imovel;
 
+import progIITGF.pessoa.Endereco;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -32,13 +34,8 @@ public class Terreno extends Imovel {
     }
 
     @Override
-    public Boolean estaDisponivel() {
-        return true;
-    }
-
-    @Override
-    public void getEndereco() {
-
+    public Endereco getEndereco() {
+        return this.endereco;
     }
 
     @Override
